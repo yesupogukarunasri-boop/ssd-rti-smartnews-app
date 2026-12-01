@@ -4,7 +4,8 @@ import { Layout } from "@/components/Layout";
 import { Logo } from "@/components/Logo";
 import { Link, useLocation } from "@/lib/router-compat";
 import { useStore } from "@/lib/store";
-import { signOut } from "@/lib/auth";
+import { signOut, changeEmail, useAuth } from "@/lib/auth";
+import { toast } from "sonner";
 import { 
   User, MapPin, Bookmark, CheckCircle2, List, 
   Gift, FileText, Settings, Info, Phone, LogIn, LogOut, Shield
@@ -13,6 +14,20 @@ import {
 export default function Profile() {
   const { user } = useStore();
   const [, setLocation] = useLocation();
+  const auth = useAuth();
+  const [newEmail, setNewEmail] = React.useState("");
+  const [busy, setBusy] = React.useState(false);
+  const submitEmail = async (e) => {
+    e.preventDefault();
+    setBusy(true);
+    try {
+      await changeEmail(newEmail);
+      toast.success("Check your inbox to confirm the new email");
+      setNewEmail("");
+    } catch (err) {
+      toast.error(err?.message || "Could not change email");
+    } finally { setBusy(false); }
+  };
 
   const handleLogout = () => {
     void signOut().then(() => setLocation('/home'));
@@ -73,6 +88,15 @@ export default function Profile() {
             );
           })}
         </div>
+
+        {auth.user && (
+          <form onSubmit={submitEmail} className="mt-6 bg-card border-y p-4 space-y-2">
+            <p className="text-sm font-medium">Login email: <span className="text-muted-foreground">{auth.user.email}</span></p>
+            <label className="block text-xs font-semibold text-muted-foreground uppercase">New login email</label>
+            <input type="email" required value={newEmail} onChange={(e) => setNewEmail(e.target.value)} placeholder="new@example.com" className="w-full border-2 border-border rounded-lg px-3 py-2 text-sm" />
+            <button type="submit" disabled={busy} className="w-full bg-primary text-primary-foreground rounded-lg py-2 font-bold text-sm">Change Email</button>
+          </form>
+        )}
 
         <div className="mt-6 bg-card border-y">
           {!user ? (

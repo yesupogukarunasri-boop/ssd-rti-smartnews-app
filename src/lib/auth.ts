@@ -60,3 +60,12 @@ export async function signOut() {
   await supabase.auth.signOut();
   notifyAuthChanged();
 }
+
+/** Starts a sign-in email change; the backend emails a confirmation link before it takes effect. */
+export async function changeEmail(newEmail: string) {
+  const { error } = await supabase.auth.updateUser(
+    { email: newEmail.trim() },
+    { emailRedirectTo: `${window.location.origin}/profile` },
+  );
+  if (error) throw error;
+}
