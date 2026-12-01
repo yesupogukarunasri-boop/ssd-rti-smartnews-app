@@ -10,33 +10,245 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
+import { Route as HomeRouteImport } from './routes/home'
+import { Route as PostNewsRouteImport } from './routes/post-news'
+import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as ReloadRouteImport } from './routes/reload'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as SavedRouteImport } from './routes/saved'
+import { Route as SearchRouteImport } from './routes/search'
+import { Route as VideosRouteImport } from './routes/videos'
+import { Route as DashboardAdminRouteImport } from './routes/dashboard.admin'
+import { Route as DashboardReporterRouteImport } from './routes/dashboard.reporter'
+import { Route as LoginAdminRouteImport } from './routes/login.admin'
+import { Route as LoginReporterRouteImport } from './routes/login.reporter'
+import { Route as NewsIdRouteImport } from './routes/news.$id'
+import { Route as RegisterReporterRouteImport } from './routes/register.reporter'
+import { Route as RegisterUserRouteImport } from './routes/register.user'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HomeRoute = HomeRouteImport.update({
+  id: '/home',
+  path: '/home',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PostNewsRoute = PostNewsRouteImport.update({
+  id: '/post-news',
+  path: '/post-news',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReloadRoute = ReloadRouteImport.update({
+  id: '/reload',
+  path: '/reload',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SavedRoute = SavedRouteImport.update({
+  id: '/saved',
+  path: '/saved',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SearchRoute = SearchRouteImport.update({
+  id: '/search',
+  path: '/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VideosRoute = VideosRouteImport.update({
+  id: '/videos',
+  path: '/videos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardAdminRoute = DashboardAdminRouteImport.update({
+  id: '/dashboard/admin',
+  path: '/dashboard/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardReporterRoute = DashboardReporterRouteImport.update({
+  id: '/dashboard/reporter',
+  path: '/dashboard/reporter',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginAdminRoute = LoginAdminRouteImport.update({
+  id: '/login/admin',
+  path: '/login/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginReporterRoute = LoginReporterRouteImport.update({
+  id: '/login/reporter',
+  path: '/login/reporter',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewsIdRoute = NewsIdRouteImport.update({
+  id: '/news/$id',
+  path: '/news/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegisterReporterRoute = RegisterReporterRouteImport.update({
+  id: '/register/reporter',
+  path: '/register/reporter',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegisterUserRoute = RegisterUserRouteImport.update({
+  id: '/register/user',
+  path: '/register/user',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/home': typeof HomeRoute
+  '/post-news': typeof PostNewsRoute
+  '/profile': typeof ProfileRoute
+  '/reload': typeof ReloadRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/saved': typeof SavedRoute
+  '/search': typeof SearchRoute
+  '/videos': typeof VideosRoute
+  '/dashboard/admin': typeof DashboardAdminRoute
+  '/dashboard/reporter': typeof DashboardReporterRoute
+  '/login/admin': typeof LoginAdminRoute
+  '/login/reporter': typeof LoginReporterRoute
+  '/news/$id': typeof NewsIdRoute
+  '/register/reporter': typeof RegisterReporterRoute
+  '/register/user': typeof RegisterUserRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/home': typeof HomeRoute
+  '/post-news': typeof PostNewsRoute
+  '/profile': typeof ProfileRoute
+  '/reload': typeof ReloadRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/saved': typeof SavedRoute
+  '/search': typeof SearchRoute
+  '/videos': typeof VideosRoute
+  '/dashboard/admin': typeof DashboardAdminRoute
+  '/dashboard/reporter': typeof DashboardReporterRoute
+  '/login/admin': typeof LoginAdminRoute
+  '/login/reporter': typeof LoginReporterRoute
+  '/news/$id': typeof NewsIdRoute
+  '/register/reporter': typeof RegisterReporterRoute
+  '/register/user': typeof RegisterUserRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/home': typeof HomeRoute
+  '/post-news': typeof PostNewsRoute
+  '/profile': typeof ProfileRoute
+  '/reload': typeof ReloadRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/saved': typeof SavedRoute
+  '/search': typeof SearchRoute
+  '/videos': typeof VideosRoute
+  '/dashboard/admin': typeof DashboardAdminRoute
+  '/dashboard/reporter': typeof DashboardReporterRoute
+  '/login/admin': typeof LoginAdminRoute
+  '/login/reporter': typeof LoginReporterRoute
+  '/news/$id': typeof NewsIdRoute
+  '/register/reporter': typeof RegisterReporterRoute
+  '/register/user': typeof RegisterUserRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/forgot-password'
+    | '/home'
+    | '/post-news'
+    | '/profile'
+    | '/reload'
+    | '/reset-password'
+    | '/saved'
+    | '/search'
+    | '/videos'
+    | '/dashboard/admin'
+    | '/dashboard/reporter'
+    | '/login/admin'
+    | '/login/reporter'
+    | '/news/$id'
+    | '/register/reporter'
+    | '/register/user'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/forgot-password'
+    | '/home'
+    | '/post-news'
+    | '/profile'
+    | '/reload'
+    | '/reset-password'
+    | '/saved'
+    | '/search'
+    | '/videos'
+    | '/dashboard/admin'
+    | '/dashboard/reporter'
+    | '/login/admin'
+    | '/login/reporter'
+    | '/news/$id'
+    | '/register/reporter'
+    | '/register/user'
+  id:
+    | '__root__'
+    | '/'
+    | '/forgot-password'
+    | '/home'
+    | '/post-news'
+    | '/profile'
+    | '/reload'
+    | '/reset-password'
+    | '/saved'
+    | '/search'
+    | '/videos'
+    | '/dashboard/admin'
+    | '/dashboard/reporter'
+    | '/login/admin'
+    | '/login/reporter'
+    | '/news/$id'
+    | '/register/reporter'
+    | '/register/user'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ForgotPasswordRoute: typeof ForgotPasswordRoute
+  HomeRoute: typeof HomeRoute
+  PostNewsRoute: typeof PostNewsRoute
+  ProfileRoute: typeof ProfileRoute
+  ReloadRoute: typeof ReloadRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
+  SavedRoute: typeof SavedRoute
+  SearchRoute: typeof SearchRoute
+  VideosRoute: typeof VideosRoute
+  DashboardAdminRoute: typeof DashboardAdminRoute
+  DashboardReporterRoute: typeof DashboardReporterRoute
+  LoginAdminRoute: typeof LoginAdminRoute
+  LoginReporterRoute: typeof LoginReporterRoute
+  NewsIdRoute: typeof NewsIdRoute
+  RegisterReporterRoute: typeof RegisterReporterRoute
+  RegisterUserRoute: typeof RegisterUserRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +260,139 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/forgot-password': {
+      id: '/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof ForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/home': {
+      id: '/home'
+      path: '/home'
+      fullPath: '/home'
+      preLoaderRoute: typeof HomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/post-news': {
+      id: '/post-news'
+      path: '/post-news'
+      fullPath: '/post-news'
+      preLoaderRoute: typeof PostNewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reload': {
+      id: '/reload'
+      path: '/reload'
+      fullPath: '/reload'
+      preLoaderRoute: typeof ReloadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/saved': {
+      id: '/saved'
+      path: '/saved'
+      fullPath: '/saved'
+      preLoaderRoute: typeof SavedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/search': {
+      id: '/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof SearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/videos': {
+      id: '/videos'
+      path: '/videos'
+      fullPath: '/videos'
+      preLoaderRoute: typeof VideosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard/admin': {
+      id: '/dashboard/admin'
+      path: '/dashboard/admin'
+      fullPath: '/dashboard/admin'
+      preLoaderRoute: typeof DashboardAdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard/reporter': {
+      id: '/dashboard/reporter'
+      path: '/dashboard/reporter'
+      fullPath: '/dashboard/reporter'
+      preLoaderRoute: typeof DashboardReporterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login/admin': {
+      id: '/login/admin'
+      path: '/login/admin'
+      fullPath: '/login/admin'
+      preLoaderRoute: typeof LoginAdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login/reporter': {
+      id: '/login/reporter'
+      path: '/login/reporter'
+      fullPath: '/login/reporter'
+      preLoaderRoute: typeof LoginReporterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/news/$id': {
+      id: '/news/$id'
+      path: '/news/$id'
+      fullPath: '/news/$id'
+      preLoaderRoute: typeof NewsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/register/reporter': {
+      id: '/register/reporter'
+      path: '/register/reporter'
+      fullPath: '/register/reporter'
+      preLoaderRoute: typeof RegisterReporterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/register/user': {
+      id: '/register/user'
+      path: '/register/user'
+      fullPath: '/register/user'
+      preLoaderRoute: typeof RegisterUserRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ForgotPasswordRoute: ForgotPasswordRoute,
+  HomeRoute: HomeRoute,
+  PostNewsRoute: PostNewsRoute,
+  ProfileRoute: ProfileRoute,
+  ReloadRoute: ReloadRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
+  SavedRoute: SavedRoute,
+  SearchRoute: SearchRoute,
+  VideosRoute: VideosRoute,
+  DashboardAdminRoute: DashboardAdminRoute,
+  DashboardReporterRoute: DashboardReporterRoute,
+  LoginAdminRoute: LoginAdminRoute,
+  LoginReporterRoute: LoginReporterRoute,
+  NewsIdRoute: NewsIdRoute,
+  RegisterReporterRoute: RegisterReporterRoute,
+  RegisterUserRoute: RegisterUserRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

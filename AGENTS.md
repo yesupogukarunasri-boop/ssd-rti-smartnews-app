@@ -28,3 +28,13 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## SSD & RTI TV SMART NEWS (migrated from Replit "Telugu-News-Hub")
+- Original screens live in src/screens/* (thin route files in src/routes import them, all `ssr: false`) — the app is phone/APK-first and screens read browser state.
+- Screens still use a wouter-style API via src/lib/router-compat.tsx (Link href, useLocation, useRoute) so the ported code stays close to the original.
+- Ported screens carry `// @ts-nocheck`; all data access is typed in src/lib (store.ts news, ads.ts, auth.ts, media.ts, reporter-photo.ts). Put new logic in src/lib, not the screens.
+- Permissions are enforced by RLS: only approved+enabled reporters insert news (always pending); only admins update/delete news, reporters and ads. Roles live in public.user_roles.
+- First admin is claimed via `claim_first_admin()` only while no admin exists; never add hardcoded credentials.
+- Images go to the private `media` bucket (public buckets are blocked in this workspace); DB stores `media:<path>` and src/lib/media.ts resolves signed URLs.
+- Reporter signup data travels in signup metadata and the `handle_new_user` trigger creates the pending `reporters` row (email confirmation is on, so no session exists at signup).
+- Aadhaar numbers are never collected or stored.
